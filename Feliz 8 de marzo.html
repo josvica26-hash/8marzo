@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti Mi Amor 💜</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(180deg,#ff4da6,#ff99cc);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* Contenedor tipo app */
+.app{
+width:340px;
+height:600px;
+background:white;
+border-radius:30px;
+box-shadow:0 20px 40px rgba(0,0,0,0.3);
+text-align:center;
+padding:20px;
+position:relative;
+overflow:hidden;
+}
+
+/* Título */
+h1{
+color:#ff2e88;
+font-size:28px;
+}
+
+p{
+color:#555;
+font-size:16px;
+}
+
+/* Botón */
+button{
+background:#ff2e88;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+margin-top:20px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* rosas */
+
+.rosa{
+position:absolute;
+font-size:24px;
+animation:subir 6s linear infinite;
+opacity:0.8;
+}
+
+/* corazones */
+
+.corazon{
+position:absolute;
+font-size:18px;
+animation:subir 5s linear infinite;
+opacity:0.8;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(600px);
+opacity:0;
+}
+100%{
+transform:translateY(-100px);
+opacity:1;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<h1>Feliz 8 de Marzo 💜</h1>
+
+<p>
+Hoy celebro a la mujer más especial de mi vida.
+Gracias por tu amor y tu hermosa forma de ser.
+Gracias por todo tu apoyo.
+</p>
+
+<button onclick="mensaje()">Toca aquí ❤️</button>
+
+</div>
+
+<script>
+
+function mensaje(){
+alert("Gracias por ser una mujer increíble. Te amo muchísimo muchisimo ❤️");
+}
+
+/* crear rosas */
+
+function crearRosa(){
+
+const rosa=document.createElement("div");
+rosa.classList.add("rosa");
+rosa.innerHTML="🌹";
+
+rosa.style.left=Math.random()*100+"%";
+
+document.querySelector(".app").appendChild(rosa);
+
+setTimeout(()=>{
+rosa.remove();
+},6000);
+
+}
+
+setInterval(crearRosa,1200);
+
+/* crear corazones */
+
+function crearCorazon(){
+
+const corazon=document.createElement("div");
+corazon.classList.add("corazon");
+corazon.innerHTML="💜";
+
+corazon.style.left=Math.random()*100+"%";
+
+document.querySelector(".app").appendChild(corazon);
+
+setTimeout(()=>{
+corazon.remove();
+},5000);
+
+}
+
+setInterval(crearCorazon,800);
+
+</script>
+
+</body>
+</html>
